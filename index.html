@@ -1,0 +1,110 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SLIP / 60</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d19;color:#f6f5ed;font:14px system-ui;text-align:center}main{max-width:490px;margin:auto;padding:14px}header,section,nav{display:flex;align-items:center;gap:9px;justify-content:space-between}strong,b,h1{font:italic 900 25px Arial,sans-serif;letter-spacing:-1px;margin:0}em{color:#c0fc49}button{border:0;border-radius:10px;padding:13px 8px;background:#222e43;color:white;font:bold 15px system-ui;cursor:pointer;touch-action:manipulation}header button{padding:7px 13px;font-size:12px}section{margin:12px 0}section div{width:41%;font-weight:bold;text-align:left}section div:last-child{text-align:right}i{display:block;background:#31394b;margin-top:6px;transform:skew(-12deg)}u{display:block;height:10px;background:#c0fc49;transition:width .2s}#enemy{background:#ff5c4c;margin-left:auto}article{position:relative;overflow:hidden;border-radius:16px;background:#142039}svg{display:block;width:100%;height:min(43svh,385px)}#boxer,#fist{transition:transform .14s;transform-origin:200px 170px}#cue{position:absolute;top:8px;width:100%;font-size:23px;font-weight:1000;text-shadow:0 2px 5px #000}aside{position:absolute;bottom:0;width:100%;background:#070b14cc;padding:8px;font-weight:bold}video{position:absolute;right:6px;bottom:39px;width:23%;border-radius:8px;transform:scaleX(-1)}nav{margin:9px 0}nav button{flex:1}#start{background:#c0fc49;color:#111927;flex:2}p{line-height:1.7;color:#c4ccdc;margin:10px 0}small{color:#9daec7}#boxer{animation:bob 1.3s infinite alternate ease-in-out}@keyframes bob{to{translate:0 5px}}.red{box-shadow:inset 0 0 30px red;filter:sepia(.7)}#hands button{background:#293850}#hands button:active{background:#547549}
+</style>
+<main><header><h1>SLIP <em>/ 60</em></h1><small>SHADOW BOXING</small><button id="reset">終了</button></header>
+<section><div id="left">YOU　<span id="a">100</span><i><u id="you"></u></i></div><b id="time">60</b><div>CPU　<span id="b">100</span><i><u id="enemy"></u></i></div></section>
+<article id="ring">
+<svg viewBox="0 0 400 355" preserveAspectRatio="xMidYMid meet">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#070e22"/><stop offset="1" stop-color="#33669a"/></linearGradient>
+<radialGradient id="gl"><stop stop-color="#ff885a"/><stop offset=".65" stop-color="#eb382d"/><stop offset="1" stop-color="#941533"/></radialGradient>
+<g id="mitt" stroke="#150f22" stroke-width="4"><path fill="#ae2038" d="M-28 18h56v41h-56z"/><path fill="#fff2dc" d="M-29 30h58v18h-58z"/><path fill="url(#gl)" d="M-30 24Q-54 -39 -9 -43Q36 -50 34 -12Q52 11 26 29L0 35Z"/><path d="M-25 -17Q-22 -31 0 -31" stroke="#ffada0" stroke-linecap="round" fill="none"/></g></defs>
+<path fill="url(#sky)" d="M0 0H400V355H0z"/><path fill="#8ddfff" opacity=".13" d="M0 0L55 0 320 260 125 260ZM400 0H345L80 260H275Z"/>
+<path stroke="#c2eeff" stroke-width="9" stroke-dasharray="12 5" d="M0 40l87 20M400 40l-87 20"/>
+<path stroke="#102441" stroke-width="64" stroke-dasharray="12 5 20 6" d="M0 217H400"/>
+<path stroke="#ef5755" stroke-width="7" d="M0 183H400"/><path stroke="#e9eff7" stroke-width="6" d="M0 220H400M0 258H400"/>
+<path fill="#13223b" d="M0 275H400V355H0z"/>
+<g id="boxer" stroke="#180f22" stroke-width="4" stroke-linejoin="round">
+<path fill="#b65a40" d="M171 124L145 140Q96 132 83 211L101 270 138 252 148 307H254L268 235 302 262 322 207Q307 136 261 141L226 121Z"/>
+<path fill="#71313a" stroke="none" d="M126 175L163 226 202 235 242 223 275 174 253 291H145ZM155 135L201 187 246 136Z"/>
+<path fill="#eb9562" d="M154 88L164 140 187 163H213L238 139 246 86Z"/>
+<path fill="#201931" d="M156 114L144 76 162 79 159 60 184 68 211 51 211 65 249 58 244 75 258 79 244 115 230 87 176 94Z"/>
+<path d="M169 110L191 117M231 110L209 117M189 143H211" stroke-width="6"/><path stroke="#fff" d="M175 121H188M212 121H225"/>
+<path fill="#121632" d="M137 279H263L280 345H120Z"/><path fill="#f3e3c4" d="M138 279H262V299H138Z"/>
+<use href="#mitt" transform="translate(127 178) rotate(14)"/><g id="fist"><use href="#mitt" transform="translate(273 178) rotate(-14)"/></g></g></svg>
+<div id="cue">READY?</div><video id="cam" playsinline muted></video><aside id="msg">60秒一本勝負 ・ KO または残りHPで決着</aside></article>
+<nav><button id="start">インカメで対戦</button><button id="demo">タップ対戦</button></nav>
+<nav id="hands" hidden style="display:none"><button>左パンチ</button><button>回避</button><button>右パンチ</button></nav>
+<p>両拳を胸の前へ。左右交互に軽く前へ突いて戻そう。<br>赤い「よけろ！」が出たら頭を左右どちらかにずらす。<br>回避直後のパンチはダメージ2倍！</p>
+<small id="info">スマホを固定し、腕が届かない位置で周囲を空けてね。<br>映像は端末内で解析。姿勢モデルはネットから読み込みます。</small></main>
+<script type="module">
+const $=id=>document.getElementById(id),cam=$('cam'),say=s=>$('msg').textContent=s;
+let model,stream,mode='',seq=0,hp,cpu,t,next,warning,bonus,last,ready,base,guard,arm,lost,frame,prev,dodge,hitUntil,limit;
+function cue(s,c='#c0fc49'){$('cue').textContent=s;$('cue').style.color=c}
+function bars(){for(const [k,n,l] of [['you',hp,'a'],['enemy',cpu,'b']]){$(k).style.width=n+'%';$(l).textContent=n}$('time').textContent=Math.ceil((60000-t)/1000)}
+function stop(title='READY?',s='対戦を終了しました'){
+ seq++;mode='';cancelAnimationFrame(frame);stream?.getTracks().forEach(x=>x.stop());stream=null;cam.srcObject=null;
+ $('start').disabled=false;$('demo').disabled=false;$('hands').style.display='none';$('fist').style.transform=$('boxer').style.transform='';$('ring').className='';cue(title);say(s)
+}
+function finish(){bars();stop(hp===cpu?'DRAW':hp>cpu?'YOU WIN':'YOU LOSE',(!hp||!cpu?'KO':'時間切れ')+'　YOU '+hp+' : '+cpu+' CPU')}
+function punch(i){
+ if(t<limit||warning||!ready||lost)return;
+ limit=t+370;let v=t<bonus?10:5;bonus=0;cpu=Math.max(0,cpu-v);hitUntil=t+190;
+ $('boxer').style.transform='rotate('+(i?-10:10)+'deg) scale(.93)';say((i?'右':'左')+' HIT  −'+v);bars();if(!cpu)finish()
+}
+function pose(p){
+ if(!p||[0,11,12].some(i=>p[i].visibility<.55))return false;
+ const w=Math.abs(p[11].x-p[12].x);if(w<.1)return false;
+ let z=[0,1].map(i=>(p[11+i].z-p[15+i].z)/w);
+ if(!ready){
+ if([15,16].some(i=>p[i].visibility<.45||p[i].y>p[11].y+w*.8)){guard=0;say('両拳を胸元に上げて、上半身を映してね');return false}
+ if(!guard){base=p[0].x;arm=z.map(x=>({ref:x,ok:true}))}
+ if(++guard>=12){ready=true;cue('FIGHT!');say('パンチを打とう')}return true
+ }
+ if(warning&&Math.abs(p[0].x-base)>w*.29)dodge=true;
+ if(!warning)base=.97*base+.03*p[0].x;
+ for(let i=0;i<2;i++){
+ let a=arm[i],d=z[i]-a.ref;
+ if(p[15+i].visibility<.35)continue;
+ if(d<.23)a.ok=true;
+ if(a.ok&&d>.52&&p[15+i].y<p[11+i].y+w*.45){a.ok=false;punch(i)}
+ }return true
+}
+function loop(){
+ if(!mode)return;
+ let now=performance.now(),dt=now-prev;prev=now;
+ if(mode==='camera'){
+ try{if(cam.currentTime!==last){last=cam.currentTime;
+ if(pose(model.detectForVideo(cam,now).landmarks[0])){lost=false;fresh=now}else lost=true}
+ if(now-fresh>750)lost=true;
+ }catch(e){stop('解析停止',e.message);return}
+ if(!mode)return;
+ if(lost||!ready){if(ready)say('一時停止 ・ 顔と両肩を映してね');else if(!guard)say('顔・両肩・胸元の両拳を映してね');frame=requestAnimationFrame(loop);return}
+ }
+ t+=dt;
+ if(t>=60000){t=60000;finish();return}
+ if(t>hitUntil){$('boxer').style.transform='';$('fist').style.transform='';$('ring').className=''}
+ if(!warning&&t>=next){warning=true;dodge=false;next=t+1050;cue('← よけろ！ →','#ff6855');say('頭を横にずらす！')}
+ else if(warning&&t>=next){
+ warning=false;next=t+1900+Math.random()*1500;hitUntil=t+220;
+ $('fist').style.transform='translate(-150px,5px) scale(2.15)';
+ if(dodge){bonus=t+1350;cue('COUNTER ×2');say('回避成功！ 今がチャンス')}
+ else{hp=Math.max(0,hp-15);$('ring').className='red';cue('被弾 −15','#ff6855');say('次は横によけよう');if(!hp){finish();return}}
+ }else if(!warning&&t>bonus&&t>hitUntil+400)cue('FIGHT!');
+ bars();frame=requestAnimationFrame(loop)
+}
+let fresh;
+async function start(camera){
+ stop();const id=seq;hp=cpu=100;t=guard=limit=bonus=hitUntil=0;last=-1;next=2700;ready=!camera;warning=lost=false;bars();
+ $('start').disabled=$('demo').disabled=true;
+ if(camera){
+ cue('準備中');say('インカメの使用を許可してね');
+ try{
+ const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640}},audio:false});
+ if(id!==seq){s.getTracks().forEach(x=>x.stop());return}
+ stream=s;cam.srcObject=s;await cam.play();if(id!==seq)return;
+ say('姿勢モデルを読み込み中…');
+ if(!model){
+ const url='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+ const {FilesetResolver,PoseLandmarker}=await import(url+'/vision_bundle.mjs');
+ const m=await PoseLandmarker.createFromOptions(await FilesetResolver.forVisionTasks(url+'/wasm'),{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'},runningMode:'VIDEO',numPoses:1});
+ if(id!==seq){m.close();return}model=m}
+ cue('構えて！');say('胸の前に両拳を置いて静止')
+ }catch(e){if(id===seq)stop(stream?'モデル・映像エラー':'カメラエラー',e.name+' ／ '+(stream?'通信を確認':'SafariでHTTPSの公開URLを開きカメラを許可'));return}
+ }else{$('hands').style.display='flex';cue('FIGHT!');say('下のボタンでパンチ・回避')}
+ mode=camera?'camera':'tap';prev=fresh=performance.now();loop()
+}
+$('start').onclick=()=>start(true);$('demo').onclick=()=>start(false);$('reset').onclick=()=>stop();
+[...$('hands').children].forEach((b,i)=>b.onclick=()=>{if(mode!=='tap')return;if(i===1){if(warning){dodge=true;say('回避！')}}else punch(i/2)});
+document.onvisibilitychange=()=>{if(document.hidden)stop()};
+</script></html>
