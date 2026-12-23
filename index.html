@@ -2,8 +2,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080d19;color:#f6f5ed;font:14px system-ui;text-align:center}main{max-width:490px;margin:auto;padding:14px}header,section,nav{display:flex;align-items:center;gap:9px;justify-content:space-between}strong,b,h1{font:italic 900 25px Arial,sans-serif;letter-spacing:-1px;margin:0}em{color:#c0fc49}button{border:0;border-radius:10px;padding:13px 8px;background:#222e43;color:white;font:bold 15px system-ui;cursor:pointer;touch-action:manipulation}header button{padding:7px 13px;font-size:12px}section{margin:12px 0}section div{width:41%;font-weight:bold;text-align:left}section div:last-child{text-align:right}i{display:block;background:#31394b;margin-top:6px;transform:skew(-12deg)}u{display:block;height:10px;background:#c0fc49;transition:width .2s}#enemy{background:#ff5c4c;margin-left:auto}article{position:relative;overflow:hidden;border-radius:16px;background:#142039}svg{display:block;width:100%;height:min(43svh,385px)}#boxer,#fist{transition:transform .14s;transform-origin:200px 170px}#cue{position:absolute;top:8px;width:100%;font-size:23px;font-weight:1000;text-shadow:0 2px 5px #000}aside{position:absolute;bottom:0;width:100%;background:#070b14cc;padding:8px;font-weight:bold}video{position:absolute;right:6px;bottom:39px;width:23%;border-radius:8px;transform:scaleX(-1)}nav{margin:9px 0}nav button{flex:1}#start{background:#c0fc49;color:#111927;flex:2}p{line-height:1.7;color:#c4ccdc;margin:10px 0}small{color:#9daec7}#boxer{animation:bob 1.3s infinite alternate ease-in-out}@keyframes bob{to{translate:0 5px}}.red{box-shadow:inset 0 0 30px red;filter:sepia(.7)}#hands button{background:#293850}#hands button:active{background:#547549}
 #other{transform-origin:200px 170px;transition:transform .16s}svg{height:min(39svh,350px)}#cue{font-size:21px;top:4px}#msg{font-size:13px}video{max-height:40%}#read{background:#162338;border-radius:8px;padding:9px;color:#92e7ff;font-weight:bold}#hands{grid-template-columns:repeat(3,1fr);gap:4px}#hands button{font-size:12px;padding:11px 0}#hands .ok{background:#c0fc49;color:#102032}#meter{height:5px;background:#ff624e;width:0}select{background:#1c2d44;color:white;padding:6px;border-radius:6px;border:0}nav button{font-size:13px;padding:12px 4px}details{text-align:left;padding:10px;line-height:1.8}summary{color:#c0fc49;cursor:pointer}main.practice video{width:100%;height:100%;max-height:none;inset:0;background:#101726}#cue,aside{z-index:2}#cue{text-shadow:0 1px 5px black}button:disabled{opacity:.5}#start{flex:1.4}
+#scope{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}#scope video{position:static;width:100%;height:100%;max-height:none;object-fit:contain}#scope span{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}#bull{aspect-ratio:1;border:4px solid #ff253e;background:#ff123325;box-shadow:0 0 0 1px white,inset 0 0 0 1px white,0 0 14px #f22}#pt0,#pt1{background:#baff33;border:2px solid #102030;width:13px;height:13px}#pt1{background:cyan}main.live svg{opacity:.14}main.live svg{height:48svh}#pick{margin:6px}#cue{background:#071227b0}#read{min-height:36px}
 </style>
-<main><header><h1>SLIP <em>/ 60</em></h1><small>V2 • 12 MOVES</small><button id="reset">終了</button></header>
+<main><header><h1>SLIP <em>/ 60</em></h1><small>V3 • TARGET</small><button id="reset">終了</button></header>
 <section><div id="left">YOU　<span id="a">100</span><i><u id="you"></u></i></div><b id="time">60</b><div>CPU　<span id="b">100</span><i><u id="enemy"></u></i></div></section>
 <article id="ring">
 <svg viewBox="0 0 400 355" preserveAspectRatio="xMidYMid meet">
@@ -23,14 +24,14 @@
 <path d="M169 110L191 117M231 110L209 117M189 143H211" stroke-width="6"/><path stroke="#fff" d="M175 121H188M212 121H225"/>
 <path fill="#121632" d="M137 279H263L280 345H120Z"/><path fill="#f3e3c4" d="M138 279H262V299H138Z"/>
 <g id="other"><use href="#mitt" transform="translate(127 178) rotate(14)"/></g><g id="fist"><use href="#mitt" transform="translate(273 178) rotate(-14)"/></g></g></svg>
-<div id="cue">READY?</div><video id="cam" playsinline muted></video><aside id="msg">60秒一本勝負 ・ KO または残りHPで決着</aside></article>
+<div id="cue">READY?</div><div id="scope" hidden><video id="cam" playsinline muted></video><span id="bull" hidden></span><span id="pt0" hidden></span><span id="pt1" hidden></span></div><aside id="msg">60秒一本勝負 ・ KO または残りHPで決着</aside></article>
 <div id="meter"></div><div id="read">認識した動作をここに表示</div>
 <nav><button id="start">インカメ対戦</button><button id="train">判定練習</button><button id="demo">タップ対戦</button></nav>
 <nav id="hands" style="display:none"></nav>
 <label>前の手 <select id="lead"><option value="0">左・オーソドックス</option><option value="1">右・サウスポー</option></select></label>
 <label> 感度 <select id="gain"><option value="1">標準</option><option value=".8">高め</option><option value="1.2">低め</option></select></label>
-<p>頭から腰まで映し、両拳を胸の前で静止。<br>攻撃予告中は防御に専念し、成功したら反撃！</p>
-<details><summary>12動作のコツと防御表</summary>左右は自分の身体が基準。相手の技名は相手から見た左右です。<br>
+<br>練習の的<select id="pick"><option value="auto">自動切替</option></select><p>左拳は黄緑、右拳は水色。指定の技で点を赤丸の中へ。<br>頭から腰まで映し、両拳を胸の前で静止。<br>攻撃予告中は防御に専念し、成功したら反撃！</p>
+<details><summary>12動作のコツと防御表</summary>カメラ対戦と練習では技と位置の両方で判定。タップ対戦は従来の操作確認用です。左右は自分の身体が基準。相手の技名は相手から見た左右です。<br>
 前の手でまっすぐ突くとジャブ、後ろの手ならストレート。フックは肘を横に開いて拳を外から内へ。アッパーは胸より下から斜め前へ突き上げます。打ったら胸に戻します。<br>
 ガードは両手首を頬の近くへ。片側ガードは片手だけ上げます。ウェービングは頭を少し沈めながら横に移動。ダッキングは真下に沈みます。予告バーが消える瞬間に合わせてください。タップ対戦は予告中に最後に選んだ防御で判定。<hr><div id="chart"></div><hr>防御成功後1.35秒以内の最初の一撃は威力2倍。練習は時間無制限。左右の設定は開始前に変更できます。</details>
 <small>スマホは拳の届かない位置に固定し、周囲を空けて軽く動こう。<br>映像は端末内で解析。姿勢モデルの取得には通信が必要です。</small></main>
@@ -40,7 +41,7 @@ let model,stream,mode='',seq=0,hp,cpu,t,next,warning,bonus,last,ready,base,guard
 function cue(s,c='#c0fc49'){$('cue').textContent=s;$('cue').style.color=c}
 function bars(){for(const [k,n,l] of [['you',hp,'a'],['enemy',cpu,'b']]){$(k).style.width=n+'%';$(l).textContent=n}$('time').textContent=Math.ceil((60000-t)/1000)}
 function stop(title='READY?',s='対戦を終了しました'){
- seq++;mode='';$('train').disabled=$('lead').disabled=false;$('other').style.transform='';$('meter').style.width='0';document.querySelector('main').className='';cancelAnimationFrame(frame);stream?.getTracks().forEach(x=>x.stop());stream=null;cam.srcObject=null;
+ seq++;mode='';pending=null;aim=null;$('scope').hidden=true;$('train').disabled=$('lead').disabled=false;$('other').style.transform='';$('meter').style.width='0';document.querySelector('main').className='';cancelAnimationFrame(frame);stream?.getTracks().forEach(x=>x.stop());stream=null;cam.srcObject=null;
  $('start').disabled=false;$('demo').disabled=false;$('hands').style.display='none';$('fist').style.transform=$('boxer').style.transform='';$('ring').className='';cue(title);say(s)
 }
 function finish(){bars();stop(hp===cpu?'DRAW':hp>cpu?'YOU WIN':'YOU LOSE',(!hp||!cpu?'KO':'時間切れ')+'　YOU '+hp+' : '+cpu+' CPU')}
@@ -63,29 +64,74 @@ names.forEach((name,i)=>{
  b.onclick=()=>{if(mode!=='tap')return;if(i<6)strike(i);else if(warning){selected=i;display(i);[...$('hands').children].forEach(x=>x.className=x===b?'ok':'')}};
  $('hands').append(b)
 });
+let target=0,queue=[],aim=null,grace,ends,trials,hits,pending;
+function label(){if(!warning&&ready&&mode==='camera')cue((t<bonus?'×2  ':'')+names[target]+'  ◎','#fff')}
+function choose(){
+ if(practice&&$('pick').value!=='auto')target=+$('pick').value;
+ else{if(!queue.length)queue=[0,1,2,3,4,5];target=queue.shift()}
+ const [nx,ny,w]=base,ar=cam.videoHeight/cam.videoWidth;
+ const sign=([+$('lead').value,1-+$('lead').value,1,0,1,0][target])?1:-1;
+ const radius=Math.min(.13,.24*w,.16*ar);
+ const clip=(v,m)=>Math.min(1-m,Math.max(m,v));
+ aim={x:clip(1-nx+sign*w*[.21,.14,.30,.30,.12,.12][target],radius+.01),
+ y:clip(ny+w/ar*[.08,.15,.12,.12,.34,.34][target],radius/ar+.01),radius};
+ paint();label()
+}
+function paint(){
+ const box=$('scope'),r=$('ring');
+ box.hidden=!mode||mode!=='camera';
+ if(box.hidden||!cam.videoWidth)return;
+ const ratio=cam.videoWidth/cam.videoHeight,width=Math.min(r.clientWidth,(r.clientHeight-74)*ratio);
+ Object.assign(box.style,{width:width+'px',height:width/ratio+'px'});
+ $('bull').hidden=!aim||warning||!ready;
+ if(aim)Object.assign($('bull').style,{left:aim.x*100+'%',top:aim.y*100+'%',width:aim.radius*200+'%'});
+}
+window.addEventListener('resize',paint);cam.onresize=paint;
+function inside(point){return Math.hypot(point.x-aim.x,(point.y-aim.y)*cam.videoHeight/cam.videoWidth)<=aim.radius}
+function judge(){
+ const {move,good}=pending;pending=null;trials++;
+ if(move===target&&good){
+ hits++;strike(move);if(mode){choose();if(practice)say('命中！ '+hits+' / '+trials+'　次は'+names[target])}
+ }else{
+ flash=t+750;limit=t+220;display(move);
+ say(move!==target?'技違い ・ '+names[target]+'を打とう':'的の外 ・ 拳の点を赤丸の中へ')
+ }
+}
 function classify(h,i,k){
- const a=h.at(-1);
+ const a=h.at(-1),lead=i===+$('lead').value;
  const inward=Math.max(...h.map(p=>p.out))-a.out;
  const rise=Math.max(...h.map(p=>p.y))-a.y;
  const wide=Math.max(...h.map(p=>p.elbow));
- if(wide>.56*k&&inward>.39*k&&a.y<.24&&inward>rise*.7)return i?2:3;
- if(rise>.51*k&&a.y<.04&&a.z>.13*k&&Math.max(...h.map(p=>p.y))>.21&&rise>inward)return i?4:5;
- if(a.z>.51*k&&a.y<.31&&a.elbow<.56*k)return i===+$('lead').value?0:1;
+ if(wide>.43*k&&inward>.31*k&&a.y<.29&&inward>rise*.62)return i?2:3;
+ if(rise>.44*k&&a.y<.09&&a.z>.09*k&&Math.max(...h.map(p=>p.y))>.25&&rise>inward*.76)return i?4:5;
+ const advance=a.z-Math.min(...h.map(p=>p.z));
+ if((a.z>(lead?.27:.39)*k||advance>(lead?.23:.34)*k&&a.z>.11*k)&&a.y<.36&&a.elbow<.56*k)return lead?0:1;
  return -1
 }
 function pose(p){
- const ok=j=>p[j]?.visibility>.45;
+ const ok=j=>p[j]?.visibility>(j>=15?.28:.45);
  if(!p||![0,11,12].every(ok)||Math.abs(p[11].x-p[12].x)<.1){cal=[];return false}
  const aspect=cam.videoHeight/cam.videoWidth, nose=p[0],sy=(p[11].y+p[12].y)/2;
  if(!ready){
  if(![15,16].every(ok)||[15,16].some(j=>Math.abs(p[j].y-sy)*aspect>Math.abs(p[11].x-p[12].x)*.75)){cal=[];return false}
  cal.push([nose.x,nose.y,Math.abs(p[11].x-p[12].x),p[11].z-p[15].z,p[12].z-p[16].z]);
  if(cal.length>=12){
- base=cal[0].map((_,j)=>cal.reduce((a,b)=>a+b[j],0)/cal.length);ready=true;cue(practice?'練習中':'FIGHT!');say('拳を前に突き出そう')}
+ base=cal[0].map((_,j)=>cal.reduce((a,b)=>a+b[j],0)/cal.length);ready=true;choose();say('拳の点を赤丸に合わせて打とう')}
  return true
  }
  const w=base[2],x=(base[0]-nose.x)/w,y=(nose.y-base[1])*aspect/w,k=+$('gain').value;
- const high=[0,1].map(i=>ok(15+i)&&Math.abs(p[15+i].x-nose.x)<w*.64&&(p[15+i].y-nose.y)*aspect<w*.32&&(p[11+i].z-p[15+i].z-base[3+i])/w<.38);
+ const points=[0,1].map(i=>{
+ const j=15+i,b=$('pt'+i);b.hidden=!ok(j);
+ if(b.hidden)return null;
+ const finger=ok(19+i)?p[19+i]:p[j];
+ const point={x:1-(p[j].x*.4+finger.x*.6),y:p[j].y*.4+finger.y*.6};
+ b.style.left=point.x*100+'%';b.style.top=point.y*100+'%';return point
+ });
+ const high=[0,1].map(i=>{
+ const hand=p[15+i];
+ if(points[i]&&Math.abs(hand.x-nose.x)<w*.78&&(hand.y-nose.y)*aspect<w*.49&&(hand.y-nose.y)*aspect>-w*.58&&(p[11+i].z-hand.z-base[3+i])/w<.64)grace[i]=t+155;
+ return grace[i]>=t
+ });
  let d=-1;
  if(Math.abs(x)>.29*k&&y>.115*k)d=x<0?7:8;
  else if(y>.30*k&&Math.abs(x)<=.29*k)d=9;
@@ -93,18 +139,25 @@ function pose(p){
  else if(high[0]&&ok(16))d=10;
  else if(high[1]&&ok(15))d=11;
  if(d!==seen){seen=d;hold=t}
- def=t-hold>=65?d:-1;
+ if(d>=0&&(d===6||t-hold>=40)){def=d;ends=t+105}else if(t>ends)def=-1;
+ if(pending&&t>=pending.end){judge();if(!mode)return true}
+ if(warning)flash=0;
  for(let i=0;i<2;i++){
  const hand=p[15+i],el=p[13+i],sh=p[11+i],s=i?-1:1;
  if(!ok(15+i)||warning||d>=7&&d<=9){history[i]=[];continue}
  const a={t,z:(sh.z-hand.z-base[3+i])/w,y:(hand.y-sy)*aspect/w,out:s*(hand.x-sh.x)/w,elbow:ok(13+i)?s*(el.x-sh.x)/w:0};
  const h=history[i]=history[i].filter(v=>t-v.t<430);h.push(a);
- if(lock[i]){if(a.z<.22&&a.y>-.22&&Math.abs(a.out)<.72){lock[i]=false;history[i]=[a]}continue}
+ if(lock[i]&&pending?.side!==i){if(a.z<.18&&Math.abs(a.out)<.85){lock[i]=false;history[i]=[a]}continue}
  const move=classify(h,i,k);
- if(move>=0){lock[i]=true;history[i]=[];strike(move);if(!mode)return true}
+ if(pending&&pending.side===i){
+ if(move>=2&&move!==pending.move){pending.move=move;pending.good=false}
+ if(move>=0||a.z>.16)pending.good ||= inside(points[i]);
+ }else if(move>=0&&!pending&&t>=limit&&!lost&&!(d===6&&a.z<.33)){
+ lock[i]=true;pending={side:i,move,good:inside(points[i]),end:t+155}
+ }
  }
  if(t>=flash||warning)display(def);
- if(practice&&t>=flash)say('動作を確認 ・ 終了で戻る');
+ if(practice&&t>=flash)say('命中 '+hits+' / '+trials+'　・　拳の点を赤丸へ');
  return true
 }
 function loop(){
@@ -116,7 +169,7 @@ function loop(){
  if(good){fresh=now;if(lost)say(warning?hint(attack):'認識再開');lost=false}else lost=true}
  if(now-fresh>750)lost=true
  }catch(e){stop('解析停止',e.message);return}
- if(lost||!ready){def=seen=-1;history=[[],[]];say(ready?'一時停止 ・ 顔と両肩を映してね':'両拳を胸の前で静止　'+cal.length+' / 12');frame=requestAnimationFrame(loop);return}
+ if(lost||!ready){pending=null;grace=[-1,-1];ends=-1;def=seen=-1;history=[[],[]];say(ready?'一時停止 ・ 顔と両肩を映してね':'両拳を胸の前で静止　'+cal.length+' / 12');frame=requestAnimationFrame(loop);return}
  }
  t+=dt;
  if(practice){$('time').textContent='∞';frame=requestAnimationFrame(loop);return}
@@ -125,22 +178,22 @@ function loop(){
  if(!warning&&t>=next){
  if(!bag.length)bag=[0,1,2,3,4,5];
  attack=bag.splice(Math.floor(Math.random()*bag.length),1)[0];
- warning=true;selected=-1;next=t+1650;flash=0;display(-1);
+ warning=true;pending=null;paint();selected=-1;next=t+1650;flash=0;display(-1);
  cue('相手の'+names[attack],'#ff7965');say(hint(attack));
  }else if(warning&&t>=next){
- warning=false;next=t+2000+Math.random()*1300;hitUntil=t+250;
+ warning=false;paint();next=t+2000+Math.random()*1300;hitUntil=t+250;
  const r=[1,2,4].includes(attack);
  $(r?'other':'fist').style.transform='translate('+(r?145:-145)+'px,'+(attack>=4?-44:0)+'px) rotate('+(attack===2?33:attack===3?-33:0)+'deg) scale(2)';
  const used=mode==='tap'?selected:def;display(used);flash=t+950;
  for(const b of $('hands').children)b.className='';
  if(valid[attack].includes(used)){bonus=t+1350;cue('COUNTER ×2');say(names[used]+' 成功！ 反撃しよう')}
  else{hp=Math.max(0,hp-15);$('ring').className='red';cue('被弾 −15','#ff6855');say('有効　'+hint(attack));if(!hp){finish();return}}
- }else if(!warning&&t>bonus&&t>hitUntil+750)cue('FIGHT!');
+ }else if(!warning&&t>hitUntil+200){if(mode==='camera')label();else if(t>bonus)cue('FIGHT!')}
  $('meter').style.width=(warning?(next-t)/16.5:0)+'%';
  bars();frame=requestAnimationFrame(loop)
 }
 async function start(camera,train=false){
- stop();practice=train;cal=[];bag=[];lock=[false,false];history=[[],[]];flash=0;def=seen=selected=-1;display(-1);$("train").disabled=$("lead").disabled=true;for(const b of $("hands").children)b.className="";const id=seq;hp=cpu=100;t=guard=limit=bonus=hitUntil=0;last=-1;next=2700;ready=!camera;warning=lost=false;bars();
+ stop();queue=[];grace=[-1,-1];ends=-1;hits=trials=0;for(const key of ["pt0","pt1"])$(key).hidden=true;practice=train;cal=[];bag=[];lock=[false,false];history=[[],[]];flash=0;def=seen=selected=-1;display(-1);$("train").disabled=$("lead").disabled=true;for(const b of $("hands").children)b.className="";const id=seq;hp=cpu=100;t=guard=limit=bonus=hitUntil=0;last=-1;next=2700;ready=!camera;warning=lost=false;bars();
  $('start').disabled=$('demo').disabled=true;
  if(camera){
  cue('準備中');say('インカメの使用を許可してね');
@@ -154,13 +207,16 @@ async function start(camera,train=false){
  const {FilesetResolver,PoseLandmarker}=await import(url+'/vision_bundle.mjs');
  const m=await PoseLandmarker.createFromOptions(await FilesetResolver.forVisionTasks(url+'/wasm'),{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'},runningMode:'VIDEO',numPoses:1});
  if(id!==seq){m.close();return}model=m}
- if(train)document.querySelector('main').className='practice';cue('構えて！');say('胸の前に両拳を置いて静止')
+ document.querySelector('main').className='live';cue('構えて！');say('胸の前に両拳を置いて静止')
  }catch(e){if(id===seq)stop(stream?'モデル・映像エラー':'カメラエラー',e.name+' ／ '+(stream?'通信を確認':'SafariでHTTPSの公開URLを開きカメラを許可'));return}
  }else{$('hands').style.display='grid';cue('FIGHT!');say('下のボタンでパンチ・回避')}
- mode=camera?'camera':'tap';prev=fresh=performance.now();loop()
+ mode=camera?'camera':'tap';prev=fresh=performance.now();paint();loop()
 }
 $('start').onclick=()=>start(true);$('demo').onclick=()=>start(false);$('reset').onclick=()=>stop();
 $('train').onclick=()=>start(true,true);
+names.slice(0,6).forEach((n,i)=>$('pick').add(new Option(n,i)));
+$('pick').onchange=()=>{if(practice&&ready&&mode==='camera'){pending=null;queue=[];choose()}};
 document.onvisibilitychange=()=>{if(document.hidden)stop()};
 </script></html>
+
 
