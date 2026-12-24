@@ -4,10 +4,11 @@
 #other{transform-origin:200px 170px;transition:transform .16s}svg{height:min(39svh,350px)}#cue{font-size:21px;top:4px}#msg{font-size:13px}video{max-height:40%}#read{background:#162338;border-radius:8px;padding:9px;color:#92e7ff;font-weight:bold}#hands{grid-template-columns:repeat(3,1fr);gap:4px}#hands button{font-size:12px;padding:11px 0}#hands .ok{background:#c0fc49;color:#102032}#meter{height:5px;background:#ff624e;width:0}select{background:#1c2d44;color:white;padding:6px;border-radius:6px;border:0}nav button{font-size:13px;padding:12px 4px}details{text-align:left;padding:10px;line-height:1.8}summary{color:#c0fc49;cursor:pointer}main.practice video{width:100%;height:100%;max-height:none;inset:0;background:#101726}#cue,aside{z-index:2}#cue{text-shadow:0 1px 5px black}button:disabled{opacity:.5}#start{flex:1.4}
 #scope{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}#scope video{position:static;width:100%;height:100%;max-height:none;object-fit:contain}#scope span{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}#bull{aspect-ratio:1;border:4px solid #ff253e;background:#ff123325;box-shadow:0 0 0 1px white,inset 0 0 0 1px white,0 0 14px #f22}#pt0,#pt1{background:#baff33;border:2px solid #102030;width:13px;height:13px}#pt1{background:cyan}main.live svg{opacity:1}main.live svg{height:48svh}#pick{margin:6px}#cue{background:#071227b0}#read{min-height:36px}
 #scope video{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}#scope #pt0,#scope #pt1{width:13%;height:auto;aspect-ratio:1;display:grid;place-items:center;font:bold 14px Arial;color:#062032;border:2px solid white;box-shadow:0 3px 8px #0008}#scope [hidden]{display:none!important}#bull{background:#f3202730;border-width:5px;box-shadow:0 0 0 2px white,0 0 14px #f224}#bull:after{content:'+';font:bold 18px Arial;color:white;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}#ring.swing #fist,#ring.swing #other{transition:none}#ring.swing #boxer{animation-play-state:paused}#read{font-size:13px}#speed{margin:4px}#ring svg{width:100%}
+#bull:before{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid white;transform:scale(var(--zoom,1));pointer-events:none}#bull.wait{opacity:.43;border-style:dashed}#bull.go{background:#ff294447;box-shadow:0 0 22px #ff435f}#bull.perfect{border-color:#c0fc49;box-shadow:0 0 23px #baff31}#chain{font-size:14px;font-weight:bold;color:#c0fc49;min-height:24px}#stats{font-size:13px;margin:5px auto}#summary{font-size:12px;color:#aec4dc;line-height:1.5}main.live svg{height:43svh}
 </style>
-<main><header><h1>SLIP <em>/ 60</em></h1><small>V4 • REACT</small><button id="reset">終了</button></header>
+<main><header><h1>SLIP <em>/ 60</em></h1><small>V5 • COMBO</small><button id="reset">終了</button></header>
 <section><div id="left">YOU　<span id="a">100</span><i><u id="you"></u></i></div><b id="time">60</b><div>CPU　<span id="b">100</span><i><u id="enemy"></u></i></div></section>
-<article id="ring">
+<div id="chain">SLIP / COMBO</div><article id="ring">
 <svg viewBox="0 0 400 355" preserveAspectRatio="xMidYMid meet">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#070e22"/><stop offset="1" stop-color="#33669a"/></linearGradient>
 <radialGradient id="gl"><stop stop-color="#ff885a"/><stop offset=".65" stop-color="#eb382d"/><stop offset="1" stop-color="#941533"/></radialGradient>
@@ -27,12 +28,12 @@
 <g id="other"><use href="#mitt" transform="translate(127 178) rotate(14)"/></g><g id="fist"><use href="#mitt" transform="translate(273 178) rotate(-14)"/></g></g></svg>
 <div id="cue">READY?</div><div id="scope" hidden><video id="cam" playsinline muted></video><span id="bull" hidden></span><span id="pt0" hidden>左</span><span id="pt1" hidden>右</span></div><aside id="msg">60秒一本勝負 ・ KO または残りHPで決着</aside></article>
 <div id="meter"></div><div id="read">認識した動作をここに表示</div>
-<nav><button id="start">インカメ対戦</button><button id="train">判定練習</button><button id="demo">タップ対戦</button></nav>
+<div id="stats"></div><div id="summary"></div><nav><button id="start">インカメ対戦</button><button id="train">判定練習</button><button id="demo">タップ対戦</button></nav>
 <nav id="hands" style="display:none"></nav>
 <label>前の手 <select id="lead"><option value="0">左・オーソドックス</option><option value="1">右・サウスポー</option></select></label>
 <label> 感度 <select id="gain"><option value="1">標準</option><option value=".8">高め</option><option value="1.2">低め</option></select></label>
-<br>相手の速さ<select id="speed"><option value="1050">ゆっくり</option><option selected value="800">標準</option><option value="580">速い</option></select> 練習の的<select id="pick"><option value="auto">自動切替</option></select><p>左拳は黄緑、右拳は水色。指定の技で拳を赤丸に重ねよう。<br>頭から腰まで映し、両拳を胸の前で静止。<br>相手の拳が動いたら防御！ 成功したら反撃。</p>
-<details><summary>12動作のコツと防御表</summary>カメラ対戦と練習では技と位置の両方で判定。タップ対戦は従来の操作確認用です。左右は自分の身体が基準。相手の技名は相手から見た左右です。<br>
+<br>相手の速さ<select id="speed"><option value="1050">ゆっくり</option><option selected value="800">標準</option><option value="580">速い</option></select> 練習の的<select id="pick"><option value="auto">自動切替</option></select><p>左拳は黄緑、右拳は水色。赤丸の点灯で指定の技を打とう。<br>白い輪が縮んで緑になる瞬間は威力アップ。<br>頭から腰まで映し、両拳を胸の前で静止。<br>相手の拳が動いたら防御！ 成功したら反撃。</p>
+<details><summary>12動作のコツと防御表</summary>カメラ対戦と練習では点灯中に技と位置を判定。点灯から拳が的に触れるまでを計測。手を戻して次の技へ。防御は相手が動いた後、左右に頭をずらすスリップも有効です。防御成功ならコンボの続きから反撃。被弾で別の連係に切り替わります。タップ対戦は操作確認用で、的と攻撃タイミングの採点はありません。左右は自分の身体が基準。相手の技名は相手から見た左右です。<br>
 前の手でまっすぐ突くとジャブ、後ろの手ならストレート。フックは肘を横に開いて拳を外から内へ。アッパーは胸より下から斜め前へ突き上げます。打ったら胸に戻します。<br>
 ガードは両手首を頬の近くへ。片側ガードは片手だけ上げます。ウェービングは頭を少し沈めながら横に移動。ダッキングは真下に沈みます。相手が打ち始めてから防御を開始。構えたままでは防げません。タップ対戦はパンチ動作中に防御を選択。<hr><div id="chart"></div><hr>防御成功後1.35秒以内の最初の一撃は威力2倍。練習は時間無制限。左右の設定は開始前に変更できます。</details>
 <small>スマホは拳の届かない位置に固定し、周囲を空けて軽く動こう。<br>映像は端末内で解析。姿勢モデルの取得には通信が必要です。</small></main>
@@ -42,7 +43,7 @@ let model,stream,mode='',seq=0,hp,cpu,t,next,warning,bonus,last,ready,base,guard
 function cue(s,c='#c0fc49'){$('cue').textContent=s;$('cue').style.color=c}
 function bars(){for(const [k,n,l] of [['you',hp,'a'],['enemy',cpu,'b']]){$(k).style.width=n+'%';$(l).textContent=n}$('time').textContent=Math.ceil((60000-t)/1000)}
 function stop(title='READY?',s='対戦を終了しました'){
- seq++;mode='';resetMotion();pending=null;aim=null;$('scope').hidden=true;$('train').disabled=$('lead').disabled=false;$('other').style.transform='';$('meter').style.width='0';document.querySelector('main').className='';cancelAnimationFrame(frame);stream?.getTracks().forEach(x=>x.stop());stream=null;cam.srcObject=null;
+ $('chain').textContent=mode?'ROUND END':'SLIP / COMBO';seq++;mode='';resetMotion();pending=null;aim=null;$('scope').hidden=true;$('train').disabled=$('lead').disabled=false;$('other').style.transform='';$('meter').style.width='0';document.querySelector('main').className='';cancelAnimationFrame(frame);stream?.getTracks().forEach(x=>x.stop());stream=null;cam.srcObject=null;
  $('start').disabled=false;$('demo').disabled=false;$('hands').style.display='none';$('fist').style.transform=$('boxer').style.transform='';$('ring').className='';cue(title);say(s)
 }
 function finish(){bars();stop(hp===cpu?'DRAW':hp>cpu?'YOU WIN':'YOU LOSE',(!hp||!cpu?'KO':'時間切れ')+'　YOU '+hp+' : '+cpu+' CPU')}
@@ -52,24 +53,47 @@ const hint=i=>valid[i].map(k=>names[k]).join(' or ');
 $('chart').innerHTML=valid.map((v,i)=>names[i]+' → '+hint(i)).join('<br>');
 let practice,attack,bag=[],def=-1,selected=-1,seen,hold,history,lock,cal,flash,fresh;
 function display(i){$('read').textContent='判定　'+(names[i]||'構え')}
-function strike(i){
+function strike(i,precise=false){
  if(!ready||lost||warning||t<limit||!mode)return;
  limit=t+205;flash=t+520;display(i);
  if(practice){say('胸元へ戻して次の動作');return}
- const v=power[i]*(t<bonus?2:1);bonus=0;cpu=Math.max(0,cpu-v);hitUntil=t+200;
+ const v=(power[i]+(precise?2:0))*(t<bonus?2:1);bonus=0;cpu=Math.max(0,cpu-v);hitUntil=t+200;
  $('boxer').style.transform='rotate('+([2,4].includes(i)?-10:10)+'deg) scale(.93)';
  say(names[i]+' HIT  −'+v);bars();if(!cpu)finish()
 }
 names.forEach((name,i)=>{
  const b=document.createElement('button');b.textContent=name;
- b.onclick=()=>{if(mode!=='tap')return;if(i<6)strike(i);else if(warning&&t>onset&&t<next){selected=i;display(i);[...$('hands').children].forEach(x=>x.className=x===b?'ok':'')}};
+ b.onclick=()=>{if(mode!=='tap')return;if(i<6)strike(i);else if(warning&&t>onset&&t<next){selected=i;firstDef=t-onset;display(i);[...$('hands').children].forEach(x=>x.className=x===b?'ok':'')}};
  $('hands').append(b)
 });
 let target=0,queue=[],aim=null,grace,ends,trials,hits,pending;
-function label(){if(!warning&&ready&&mode==='camera')cue((t<bonus?'×2  ':'')+names[target]+'  ◎','#fff')}
+let lit,closeAt,until,series,step,streak,best,blocks,attacks,perfect,firstDef,marks,defMarks,misses;
+const sequences=[[0,1],[0,1,3],[0,2],[3,1],[0,4,3],[1,5],[0,0,1],[2,5,1]];
+const avg=a=>a.length?Math.round(a.reduce((s,n)=>s+n,0)/a.length)+'ms':'—';
+function resetStats(){
+ series=[];step=streak=best=blocks=attacks=perfect=0;marks=[];defMarks=[];misses={};firstDef=-1;stats()
+}
+function stats(){
+ $('stats').textContent='命中 '+hits+'/'+trials+'　防御 '+blocks+'/'+attacks+'　連続 '+streak+'　精密 '+perfect;
+ $('summary').textContent='平均反応　攻撃 '+avg(marks)+' ／ 防御 '+avg(defMarks)+'　最多連続 '+best+'　'+Object.entries(misses).map(([k,n])=>k+' '+n).join('  ')
+}
+function miss(why){streak=0;misses[why]=(misses[why]||0)+1;stats()}
+function label(){
+ if(!aim||warning||!ready||mode!=='camera')return;
+ const active=t>=lit&&t<=until;
+ cue((t<bonus?'×2 ':'')+names[target]+(active?'  GO!':'  …'),active?'#c0fc49':'#fff');
+}
 function choose(){
- if(practice&&$('pick').value!=='auto')target=+$('pick').value;
- else{if(!queue.length)queue=[0,1,2,3,4,5];target=queue.shift()}
+ if(practice&&$('pick').value!=='auto'){series=[+$('pick').value];step=0}
+ else if(step>=series.length){
+ if(!queue.length)queue=[0,...[1,2,3,4,5,6,7].sort(()=>Math.random()-.5)];
+ series=sequences[queue.shift()];step=0
+ }
+ target=series[step];
+ const pace=+$('speed').value/800;
+ lit=t+(step?180:330)*pace;closeAt=lit+460*pace;until=lit+1100*pace;
+ $('chain').textContent=series.map((n,i)=>(i===step?'【'+names[n]+'】':i<step?'✓':names[n])).join(' › ');
+ handLog=[[],[]];
  const side=[+$('lead').value,1-+$('lead').value,1,0,1,0][target];
  aim={x:.5+(side?1:-1)*[.085,.08,.145,.145,.065,.065][target],y:[.36,.38,.42,.42,.48,.48][target],radius:.152};
  paint();label()
@@ -94,13 +118,27 @@ function inside(p,q=p){
  return Math.hypot(ax-f*dx,ay-f*dy)<=aim.radius+.065
 }
 function judge(){
- const {move,good}=pending;pending=null;trials++;
- if(move===target&&good){
- hits++;strike(move);if(mode){choose();if(practice)say('命中！ '+hits+' / '+trials+'　次は'+names[target])}
- }else{
- flash=t+650;limit=t+130;display(move);
- say(move!==target?'技違い ・ '+names[target]+'を打とう':'的の外 ・ 拳を赤丸に重ねよう')
+ const {move,good,at}=pending;pending=null;trials++;
+ const why=at<lit?'早い':at>until?'遅い':move!==target?'技違い':!good?'的外れ':'';
+ if(why){
+ flash=t+560;limit=t+110;display(move);miss(why);say(why+' ・ '+names[target]+'を狙おう');
+ if(at>until){step=0;choose()}return
  }
+ const precise=Math.abs(at-closeAt)<=150;
+ hits++;streak++;best=Math.max(best,streak);marks.push(at-lit);if(precise)perfect++;
+ stats();strike(move,precise);if(!mode)return;
+ step++;const complete=step===series.length;
+ say((precise?'PERFECT':'HIT')+'　'+Math.round(at-lit)+'ms'+(complete?'　コンボ完成':''));
+ if(complete&&!practice){next=Math.min(next,t+450);aim=null;paint();$('chain').textContent='COMBO ✓';cue('COMBO ✓')}else choose()
+}
+function beat(){
+ if(mode!=='camera'||warning||!ready||!aim)return;
+ if(t>until&&!pending){
+ trials++;miss('時間切れ');step=0;choose();say('時間切れ ・ 点灯したら打とう');flash=t+400
+ }
+ const b=$('bull');b.className=t<lit?'wait':Math.abs(t-closeAt)<=150?'perfect':'go';
+ b.style.setProperty('--zoom',1+clip((closeAt-t)/(closeAt-lit),0,1)*.58);
+ if(!$('bull').hidden&&(practice||t>hitUntil+150||t>=lit))label()
 }
 function classify(h,i,k){
  const a=h.at(-1),lead=i===+$('lead').value;
@@ -110,7 +148,7 @@ function classify(h,i,k){
  const dz=a.z-Math.min(...h.map(p=>p.z));
  if(wide>.31*k&&inward>.22*k&&a.y<.36&&inward>rise*.52)return i?2:3;
  if(rise>.37*k&&a.y<.16&&Math.max(...h.map(p=>p.y))>.29&&rise>inward*.65)return i?4:5;
- const thrust=dz>(lead?.12:.15)*k||a.z>(lead?.17:.20)*k;
+ const thrust=dz>(lead?.12:.15)*k||a.z>(lead?.17:.20)*k&&dz>.055*k;
  if(a.y<.39&&(thrust||rise>.22*k&&a.elbow<.31&&a.z>.035*k||a.extend>.21*k&&a.z>.025))return lead?0:1;
  return -1
 }
@@ -118,8 +156,8 @@ function react(d,b){
  if(!origin||t<=onset||t>next||d<6)return;
  const dx=b.x-origin.x,dy=b.y-origin.y;
  const lifted=i=>b.up[i]&&origin.hand[i]!=null&&b.hand[i]!=null&&origin.hand[i]-b.hand[i]>.105;
- const moved=d===6?(lifted(0)||lifted(1)):d>=10?lifted(d-10):d===9?dy>.14:(d===7?-dx:dx)>.16&&dy>.035;
- if(moved){reply=d;lastReply=t}else if(d!==reply){reply=-1;lastReply=-1}
+ const moved=d===6?(lifted(0)||lifted(1)):d>=10?lifted(d-10):d===9?dy>.14:(d===7?-dx:dx)>.16&&dy>-.14;
+ if(moved){if(valid[attack].includes(d)&&(firstDef<0||reply!==d))firstDef=t-onset;reply=d;lastReply=t}else if(d!==reply){reply=-1;lastReply=-1}
 }
 function pose(p){
  const ok=j=>p[j]?.visibility>(j>=15?.19:.42);
@@ -145,7 +183,7 @@ function pose(p){
  return grace[i]>=t
  });
  let d=-1;
- if(Math.abs(x)>.24*k&&y>.085*k)d=x<0?7:8;
+ if(Math.abs(x)>.24*k&&y>-.14*k)d=x<0?7:8;
  else if(y>.24*k)d=9;
  else if(high.every(Boolean))d=6;
  else if(high[0]&&ok(16))d=10;
@@ -160,14 +198,15 @@ function pose(p){
  const a={t,z:(sh.z-wrist.z-base[3+i])/w,y:hand[i],out:s*(wrist.x-sh.x)/w,elbow:ok(13+i)?s*(el.x-sh.x)/w:0,pt:points[i],reach:ok(13+i)?(el.z-wrist.z)/w:0};
  a.extend=h.length?a.reach-h[0].reach:0;
  const prevPt=h.at(-1)?.pt||a.pt;h.push(a);
+ if(!aim)continue;
  if(!armed[i]&&pending?.side!==i){
  if((a.z<.105&&a.y>-.24&&a.elbow<.31)||a.z<Math.max(...h.map(v=>v.z))-.12||a.y>Math.min(...h.map(v=>v.y))+.18){armed[i]=true;handLog[i]=[a]}continue}
  const move=classify(h,i,k);
  if(pending&&pending.side===i){
  if(move>=2&&move!==pending.move){pending.move=move;pending.good=false}
- pending.good ||= inside(prevPt,a.pt)
+ if(!pending.good&&inside(prevPt,a.pt)){pending.at=t;pending.good=true}
  }else if(move>=0&&!pending&&t>=limit&&!lost&&h.length>=2){
- armed[i]=false;pending={side:i,move,good:inside(prevPt,a.pt),end:t+135}
+ armed[i]=false;pending={side:i,move,at:t,good:inside(prevPt,a.pt),end:t+115}
  }
  }
  if(t>=flash)display(d);
@@ -178,6 +217,7 @@ function loop(){
  if(!mode)return;
  const now=performance.now(),dt=now-prev;prev=now;
  if(ready&&!lost)t+=dt;
+ if(!practice&&t>=60000){t=60000;finish();return}
  if(mode==='camera'){
  try{if(cam.currentTime!==last){last=cam.currentTime;
  const good=pose(model.detectForVideo(cam,now).landmarks[0]);if(!mode)return;
@@ -186,14 +226,14 @@ function loop(){
  }catch(e){stop('解析停止',e.message);return}
  if(lost||!ready){paint();for(const id of ["pt0","pt1"])$(id).hidden=true;pending=null;grace=[-1,-1];ends=-1;def=seen=-1;handLog=[[],[]];say(ready?'一時停止 ・ 顔と両肩を映してね':'両拳を胸の前で静止　'+cal.length+' / 10');frame=requestAnimationFrame(loop);return}
  }
- if(practice){$('time').textContent='∞';frame=requestAnimationFrame(loop);return}
- if(t>=60000){t=60000;finish();return}
+ beat();if(practice){$('time').textContent='∞';frame=requestAnimationFrame(loop);return}
+ 
  if(!warning&&t>hitUntil){$('boxer').style.transform=$('fist').style.transform=$('other').style.transform='';$('ring').className=''}
  if(!warning&&t>=next&&(!pending||mode==='tap')){
  if(!bag.length)bag=[0,1,2,3,4,5];
  attack=bag.splice(Math.floor(Math.random()*bag.length),1)[0];
  warning=true;pending=null;paint();selected=-1;onset=t;duration=+$('speed').value;next=t+duration;flash=0;display(-1);
- origin=body;reply=-1;lastReply=-1;handLog=[[],[]];$('ring').className='swing';
+ firstDef=-1;origin=body;reply=-1;$('chain').textContent='DEFENSE';lastReply=-1;handLog=[[],[]];$('ring').className='swing';
  cue('');say('相手の拳を見て防御！')
  }
  if(warning){
@@ -205,18 +245,19 @@ function loop(){
  $(right?'other':'fist').style.transform='translate('+dx+'px,'+dy+'px) rotate('+(attack>=2&&attack<=3?sign*38*f:0)+'deg) scale('+(1+1.08*f)+')';
  $('boxer').style.transform='rotate('+sign*4*arc+'deg)';
  if(t>=next){
- warning=false;paint();next=t+2200+Math.random()*1450;hitUntil=t+220;
+ warning=false;paint();next=t+3150+Math.random()*1050;hitUntil=t+220;
  const used=mode==='tap'?selected:lastReply>=onset&&t-lastReply<=(reply>=7&&reply<=9?410:245)?reply:-1;
  display(used);flash=t+950;
  for(const b of $('hands').children)b.className='';
- if(valid[attack].includes(used)){bonus=t+1350;cue('COUNTER ×2');say(names[attack]+' → '+names[used]+' 成功！')}
- else{hp=Math.max(0,hp-15);$('ring').className='red';cue('被弾 −15','#ff6855');say(names[attack]+' → '+hint(attack));if(!hp){finish();return}}
+ attacks++;if(valid[attack].includes(used)){blocks++;if(firstDef>=0)defMarks.push(firstDef);stats();bonus=t+1350;cue('COUNTER ×2');say(names[attack]+' → '+names[used]+' 成功！')}
+ else{streak=0;stats();hp=Math.max(0,hp-15);$('ring').className='red';cue('被弾 −15','#ff6855');say(names[attack]+' → '+hint(attack));if(!hp){finish();return}}
+ if(mode==='camera'){if(!valid[attack].includes(used))step=series.length;choose();cue(t<bonus?'COUNTER ×2':'被弾 −15',t<bonus?'#c0fc49':'#ff6855')}else $('chain').textContent='TAP'
  }
  }else if(t>hitUntil+500){if(mode==='camera')label();else if(t>bonus)cue('FIGHT!')}
  $('meter').style.width='0';bars();frame=requestAnimationFrame(loop)
 }
 async function start(camera,train=false){
- stop();queue=[];grace=[-1,-1];ends=-1;hits=trials=0;for(const key of ["pt0","pt1"])$(key).hidden=true;practice=train;cal=[];bag=[];lock=[false,false];history=[[],[]];flash=0;def=seen=selected=-1;display(-1);$("train").disabled=$("lead").disabled=true;for(const b of $("hands").children)b.className="";const id=seq;hp=cpu=100;t=guard=limit=bonus=hitUntil=0;last=-1;next=2700;ready=!camera;warning=lost=false;bars();
+ stop();queue=[];grace=[-1,-1];ends=-1;hits=trials=0;resetStats();for(const key of ["pt0","pt1"])$(key).hidden=true;practice=train;cal=[];bag=[];lock=[false,false];history=[[],[]];flash=0;def=seen=selected=-1;display(-1);$("train").disabled=$("lead").disabled=true;for(const b of $("hands").children)b.className="";const id=seq;hp=cpu=100;t=guard=limit=bonus=hitUntil=0;last=-1;next=2700;ready=!camera;warning=lost=false;bars();
  $('start').disabled=$('demo').disabled=true;
  if(camera){
  cue('準備中');say('インカメの使用を許可してね');
@@ -238,9 +279,10 @@ async function start(camera,train=false){
 $('start').onclick=()=>start(true);$('demo').onclick=()=>start(false);$('reset').onclick=()=>stop();
 $('train').onclick=()=>start(true,true);
 names.slice(0,6).forEach((n,i)=>$('pick').add(new Option(n,i)));
-$('pick').onchange=()=>{if(practice&&ready&&mode==='camera'){pending=null;handLog=[[],[]];queue=[];choose()}};
+$('pick').onchange=()=>{if(practice&&ready&&mode==='camera'){pending=null;handLog=[[],[]];queue=[];series=[];step=0;choose()}};
 document.onvisibilitychange=()=>{if(document.hidden)stop()};
 </script></html>
+
 
 
 
