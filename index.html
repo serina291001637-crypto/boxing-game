@@ -8,7 +8,7 @@
 #scope #guide{display:none}#ring.setup #scope video{opacity:1;object-fit:contain;transform:scaleX(-1);background:#07111d}#ring.setup svg{opacity:0}#ring.setup #guide{display:block;position:absolute;inset:7.5% 7%;border:3px solid #ff344e;border-radius:14px;box-shadow:0 0 0 500px #050c1e60}#progress{position:absolute;bottom:0;height:6px;background:#c0fc49}#trace{color:#bde6ff;font-size:13px;padding:6px 0}#align{padding:7px 12px}#ring.setup #cue{font-size:16px}#ring.setup aside{font-size:13px}#scope{pointer-events:none}
 #card{font-size:13px;color:#c1eeff;line-height:1.8}#time{font-variant-numeric:tabular-nums;font-size:22px}#stand{background:#c0fc49;color:#08101c;width:100%}#chain{letter-spacing:1.5px}#ring.down #boxer{transform:translateY(145px) rotate(-23deg)!important;transition:transform .45s}#ring.break svg{opacity:.42}#ring.break #cue,#ring.down #cue{top:31%;font-size:30px}#boxer{transition:transform .16s}#cue:empty{display:none}#msg{min-height:34px}#stats{color:#cef98e}
 </style>
-<main><header><h1>SLIP <em>/ 3R</em></h1><small>V6 • FREE FIGHT</small><button id="reset">終了</button></header>
+<main><header><h1>SLIP <em>/ 3R</em></h1><small>V6.1 • FREE FIGHT</small><button id="reset">終了</button></header>
 <section><div id="left">YOU　<span id="a">400</span><i><u id="you"></u></i></div><b id="time">3:00</b><div>CPU　<span id="b">400</span><i><u id="enemy"></u></i></div></section>
 <div id="chain">ROUND 1 / 3</div><article id="ring">
 <svg viewBox="0 0 400 355" preserveAspectRatio="xMidYMid meet">
@@ -320,7 +320,7 @@ function loop(){
  if(good){fresh=now;if(lost&&ready){lost=false;paint();say('認識再開')}}else lost=true}
  if(now-fresh>750)lost=true
  }catch(e){stop('解析停止',e.message);return}
- if(lost||!ready){paint();for(const id of ["pt0","pt1"])$(id).hidden=true;pending=null;grace=[-1,-1];ends=-1;def=seen=-1;handLog=[[],[]];say(ready?'一時停止 ・ 顔と両肩を映してね':setupMsg);frame=requestAnimationFrame(loop);return}
+ if(lost||!ready){paint();for(const id of ["pt0","pt1"])$(id).hidden=true;pending=null;grace=[-1,-1];def=seen=-1;handLog=[[],[]];say(ready?'一時停止 ・ 顔と両肩を映してね':setupMsg);frame=requestAnimationFrame(loop);return}
  }
 
  if(!warning&&t>hitUntil&&t>=guardUntil){
